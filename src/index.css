@@ -395,11 +395,12 @@ body {
 }
 
 .container.is-locked {
-  filter: blur(12px);
-  -webkit-filter: blur(12px);
+  filter: blur(28px);
+  -webkit-filter: blur(28px);
+  transform: scale(1.04);
   pointer-events: none;
   user-select: none;
-  will-change: filter;
+  will-change: filter, transform;
 }
 
 .geo-gate-overlay {
