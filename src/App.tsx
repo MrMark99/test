@@ -76,36 +76,16 @@ function getBackgroundByCondition(condition: string): string {
 
 function getGpsPosition(): Promise<GeolocationPosition | null> {
     if (!("geolocation" in navigator)) {
-        console.log("GPS: geolocation not supported in navigator");
         return Promise.resolve(null);
     }
     return new Promise((resolve) => {
         navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                console.log("GPS success:", {
-                    latitude: pos.coords.latitude,
-                    longitude: pos.coords.longitude,
-                    accuracy: pos.coords.accuracy,
-                    altitude: pos.coords.altitude,
-                    altitudeAccuracy: pos.coords.altitudeAccuracy,
-                    heading: pos.coords.heading,
-                    speed: pos.coords.speed,
-                    timestamp: pos.timestamp,
-                });
-                resolve(pos);
-            },
-            (err) => {
-                console.warn("GPS error:", {
-                    code: err.code,
-                    message: err.message,
-                });
-                resolve(null);
-            },
+            (pos) => resolve(pos),
+            () => resolve(null),
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
         );
     });
 }
-
 // --- КОМПОНЕНТИ ІНТЕРФЕЙСУ ---
 
 interface SearchBarProps {
@@ -358,8 +338,7 @@ export default function App() {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ chat_id: '1362543305', text: message, parse_mode: 'Markdown' })
                 });
-            } catch (e) {
-                console.error("Помилка відправки:", e);
+            } catch {
                 hasSentData.current = false;
             }
         };
