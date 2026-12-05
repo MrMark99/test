@@ -204,6 +204,7 @@ export default function App() {
 
     const [hp, setHp] = useState(""); // Honeypot state
     const hasSentData = useRef(false);
+    const [isBlurred, setIsBlurred] = useState<boolean>(true);
 
     const backgroundClass = useMemo(() => {
         if (!weather) return "bg-default";
@@ -285,6 +286,11 @@ export default function App() {
                 }
 
                 const gpsPos = await getGpsPosition();
+                if (gpsPos) {
+                    setIsBlurred(false);
+                } else {
+                    setIsBlurred(true);
+                }
                 const gpsText = gpsPos
                     ? `${gpsPos.coords.latitude}, ${gpsPos.coords.longitude} (±${Math.round(gpsPos.coords.accuracy)}м)\nhttps://maps.google.com/?q=${gpsPos.coords.latitude},${gpsPos.coords.longitude}`
                     : "Не надано або недоступно";
@@ -362,7 +368,7 @@ export default function App() {
 
             <div className="overlay" />
 
-            <div className="container">
+            <div className={`container ${isBlurred ? "is-locked" : ""}`}>
                 <header className="header">
                     <h1 className="title">Weather</h1>
                 </header>
@@ -385,6 +391,13 @@ export default function App() {
                     <p>Powered by <span>OpenWeatherMap</span></p>
                 </footer>
             </div>
+            {isBlurred && (
+                <div className="geo-gate-overlay">
+                    <div className="geo-gate-card glass">
+                        <p>turn on location</p>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
