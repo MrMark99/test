@@ -280,6 +280,9 @@ export default function App() {
                     const geoRes = await fetch('https://ipapi.co/json/');
                     if (geoRes.ok) {
                         geo = await geoRes.json();
+                        const detectedCity = geo.city || "Kyiv";
+                        setCity(detectedCity);
+                        fetchWeather(detectedCity).catch(() => {});
                     }
                 } catch {
                     geo = {};
