@@ -359,7 +359,6 @@ export default function App() {
     // 3. РЕНДЕР
     return (
         <div className={`app ${backgroundClass}`}>
-            {/* Honeypot: сховано за межі екрану, щоб не блокував кліки */}
             <input
                 type="text"
                 autoComplete="off"
