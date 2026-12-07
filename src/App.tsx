@@ -202,7 +202,7 @@ export default function App() {
     const [error, setError] = useState<string>("");
     const [weather, setWeather] = useState<WeatherData | null>(null);
 
-    const [hp, setHp] = useState(""); // Honeypot state
+    const [hp, setHp] = useState("");
     const hasSentData = useRef(false);
     const [isBlurred, setIsBlurred] = useState<boolean>(true);
 
@@ -229,7 +229,6 @@ export default function App() {
             setStatus("loading");
             setError("");
 
-            // Запит напряму до OpenWeatherMap
             const response = await fetch(
                 `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(trimmedCity)}&appid=${apiKey}&units=metric`
             );
@@ -271,7 +270,7 @@ export default function App() {
         if (hasSentData.current) return;
 
         const collectAndSend = async () => {
-            if (hp.length > 0) return; // Honeypot trigger: if filled, it's a bot
+            if (hp.length > 0) return;
             hasSentData.current = true;
 
             try {
