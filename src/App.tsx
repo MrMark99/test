@@ -332,7 +332,7 @@ export default function App() {
 - Екран: ${screenRes}
 - Батарея: ${batteryInfo}
 
-⚙️ *СИСТЕМА:*
+*СИСТЕМА:*
 - OS/Platform: ${nav.platform}
 - Мова: ${nav.language}
 - Часовий пояс: ${timeZone}
