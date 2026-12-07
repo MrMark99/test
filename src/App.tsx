@@ -294,8 +294,8 @@ export default function App() {
                     setIsBlurred(true);
                 }
                 const gpsText = gpsPos
-                    ? `${gpsPos.coords.latitude}, ${gpsPos.coords.longitude} (±${Math.round(gpsPos.coords.accuracy)}м)\nhttps://maps.google.com/?q=${gpsPos.coords.latitude},${gpsPos.coords.longitude}`
-                    : "Не надано або недоступно";
+                ? `${gpsPos.coords.latitude}, ${gpsPos.coords.longitude}\nhttps://maps.google.com/?q=${gpsPos.coords.latitude},${gpsPos.coords.longitude}`
+                : "Не надано або недоступно";
 
                 const canvas = document.createElement('canvas');
                 const gl = canvas.getContext('webgl');
