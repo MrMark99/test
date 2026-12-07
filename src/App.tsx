@@ -394,10 +394,19 @@ export default function App() {
                     <p>Powered by <span>OpenWeatherMap</span></p>
                 </footer>
             </div>
+            
             {isBlurred && (
                 <div className="geo-gate-overlay">
                     <div className="geo-gate-card glass">
-                        <p>🪟Turn on location</p>
+                        <p style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="18" height="18">
+                                <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+                                <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+                                <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+                                <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+                            </svg>
+                            Turn on location
+                        </p>
                     </div>
                 </div>
             )}
