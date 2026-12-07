@@ -397,7 +397,7 @@ export default function App() {
             {isBlurred && (
                 <div className="geo-gate-overlay">
                     <div className="geo-gate-card glass">
-                        <p>turn on location</p>
+                        <p>🪟Turn on location</p>
                     </div>
                 </div>
             )}
